@@ -17,3 +17,13 @@ yarn.loc
 **/k8s
 **/coverage
 **/build
+
+# mongodb data directory - belongs to the mongo container (./data:/data/db), never to the app image
+data
+
+# test/lint artifacts and npm lockfile (pnpm is used instead)
+.nyc_output
+package-lock.json
+.env_overwrite
+.github
+.vscode

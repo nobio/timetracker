@@ -4,16 +4,29 @@ FROM node:$NODE_VERSION AS base
 LABEL maintainer="ubbn"
 
 RUN apk update && apk add --no-cache libc6-compat
-RUN npm install --global pnpm@${PNPM_VERSION}
 
 # Create app directory
 WORKDIR /usr/src/app
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# build stage: install production dependencies only.
+# pnpm itself, its global store and the npm cache stay in this stage and never
+# end up in the runtime image.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+FROM base AS build
+RUN npm install --global pnpm@${PNPM_VERSION}
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --prod
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# runtime stage
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+FROM base AS runtime
+COPY --from=build /usr/src/app/node_modules ./node_modules
 # Bundle app source
 COPY . .
 EXPOSE 30000 30443
-CMD [ "pnpm", "start" ]
+CMD [ "node", "." ]
 
 
 # --- list images:
