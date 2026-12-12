@@ -62,7 +62,7 @@
         "moment": "^2.31.0",
         "moment-timezone": "^0.6.6",
         "mongodb": "^7.10.0",
-        "mongoose": "^9.13.2",
+        "mongoose": "^9.12.2",
         "morgan": "^1.12.1",
         "node-schedule": "^2.1.2",
         "swagger-ui-express": "^5.0.1",
