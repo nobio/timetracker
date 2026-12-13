@@ -5,7 +5,7 @@ info:
   license:
     name: MIT
     url: https://opensource.org/licenses/MIT
-  version: 20.1.21
+  version: 20.1.22
   lastUpdate: '2026-12-13'
 servers:
   - url: http://localhost:30000/api
