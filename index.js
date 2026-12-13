@@ -182,7 +182,6 @@ app.put(`${API_PATH}/log`, apiMisc.log);
 // .......................................................................
 app.get(`${API_PATH}/users`, apiAuth.getAllUsers);
 app.get(`${API_PATH}/users/:id`, apiAuth.getUser);
-app.get(`${API_PATH}/tokenstat`, apiAuth.getTokenStats);
 app.post(`${API_PATH}/users`, apiAuth.createUser);
 app.put(`${API_PATH}/users/:id`, apiAuth.updateUser);
 app.put(`${API_PATH}/users/:id/password`, apiAuth.updateUsersPassword);
@@ -191,6 +190,7 @@ app.delete(`${API_PATH}/users/:id`, apiAuth.deleteUser);
 app.post(`${API_PATH}/auth/login`, apiAuth.login);
 app.post(`${API_PATH}/auth/logout`, apiAuth.logout);
 app.post(`${API_PATH}/auth/token`, apiAuth.refreshToken);
+app.get(`${API_PATH}/tokenstat`, apiAuth.getTokenStats);
 
 // .......................................................................
 // export functionalities that are supposed to run regulary. If

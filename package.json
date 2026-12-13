@@ -1,7 +1,7 @@
 {
     "name": "timetracker",
-    "version": "20.1.22",
-    "last_build": "2026-12-13T10:41:05.221Z",
+    "version": "21.0.0",
+    "last_build": "2026-12-13T11:29:48.526Z",
     "author": "Gernot H. Reichel <gernot.reichel@me.com>",
     "private": true,
     "main": "./index.js",

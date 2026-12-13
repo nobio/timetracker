@@ -5,7 +5,7 @@ info:
   license:
     name: MIT
     url: https://opensource.org/licenses/MIT
-  version: 20.1.22
+  version: 21.0.0
   lastUpdate: '2026-12-13'
 servers:
   - url: http://localhost:30000/api
@@ -156,7 +156,9 @@ paths:
       tags:
         - Authentication & Authorization
       summary: Get stored refresh-token expiry statistics
-      description: Returns each stored token's user and expiry status without returning token values.
+      description: >-
+        Returns each stored token's user and expiry status without returning
+        token values.
       responses:
         '200':
           description: Token expiry statistics

@@ -52,5 +52,5 @@ POST http://localhost:30000/api/auth/logout/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
 
 ###
 
-GET http://localhost:30000/api/tokenstat
+GET http://localhost:30000/api/auth/tokenstat
 Authorization: Bearer <access-token>
