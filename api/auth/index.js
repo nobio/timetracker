@@ -32,6 +32,19 @@ exports.getAllUsers = async (req, res) => {
   }
 };
 
+exports.getTokenStats = async (req, res) => {
+  try {
+    const tokenStats = await util.getTokenStats();
+    return res.status(200).json(tokenStats);
+  } catch (err) {
+    logger.error(err);
+    return res.status(500).json({
+      error: 'Internal Server Error',
+      message: err.message,
+    });
+  }
+};
+
 /**
  * reads one user from database
  *

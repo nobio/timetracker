@@ -49,3 +49,8 @@ Authorization: Bearer xxx.yyy.zzz
 ###
 
 POST http://localhost:30000/api/auth/logout/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGVzdGVyIiwiaWF0IjoxNTc5NDU3NjE5LCJleHAiOjE1ODIwNDk2MTl9.4wToQbZEcbEzsTXBS5PYV9XSAq5BQK3kBhb6_g8kyaw
+
+###
+
+GET http://localhost:30000/api/tokenstat
+Authorization: Bearer <access-token>

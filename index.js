@@ -182,6 +182,7 @@ app.put(`${API_PATH}/log`, apiMisc.log);
 // .......................................................................
 app.get(`${API_PATH}/users`, apiAuth.getAllUsers);
 app.get(`${API_PATH}/users/:id`, apiAuth.getUser);
+app.get(`${API_PATH}/tokenstat`, apiAuth.getTokenStats);
 app.post(`${API_PATH}/users`, apiAuth.createUser);
 app.put(`${API_PATH}/users/:id`, apiAuth.updateUser);
 app.put(`${API_PATH}/users/:id/password`, apiAuth.updateUsersPassword);

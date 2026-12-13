@@ -2,6 +2,7 @@ const logger = require('../api/config/logger'); // Logger configuration
 require('./init');
 //require('../db');
 const mongoose = require('mongoose');
+const jwt = require('jsonwebtoken');
 
 const User = mongoose.model('User');
 const Token = mongoose.model('Token');
@@ -22,6 +23,9 @@ const TESTUSER_USERNAME = 'TEST_USER_USERNAME_DELETE_ME';
 const TESTUSER_PASSWORD = 'Test12345';
 const TESTUSER_NAME = 'TEST_USER_DELETE_ME';
 const TESTUSER_MAIL = 'TEST_USER_DELETE_ME@fake.com';
+const TOKENSTAT_TEST_USER = 'TOKENSTAT_TEST_USER_DELETE_ME';
+const TOKENSTAT_FUTURE_EXPIRY = Math.floor(Date.now() / 1000) + 3600;
+const TOKENSTAT_PAST_EXPIRY = Math.floor(Date.now() / 1000) - 60;
 
 process.env.AUTHORIZATION = 'on';
 
@@ -30,6 +34,42 @@ process.env.REFRESH_TOKEN_SECRET = 'TEST_REFRESH_TOKEN_SECRET';
 
 process.env.ACCESS_TOKEN_EXPIRE = '5m';
 process.env.REFRESH_TOKEN_EXPIRE = '7d';
+
+describe('test utilAuth.getTokenStats', () => {
+  before(async () => {
+    require('../db');
+    await Token.deleteMany({ user: TOKENSTAT_TEST_USER });
+
+    await Token.insertMany([
+      {
+        user: TOKENSTAT_TEST_USER,
+        token: jwt.sign({ exp: TOKENSTAT_FUTURE_EXPIRY }, process.env.REFRESH_TOKEN_SECRET),
+      },
+      {
+        user: TOKENSTAT_TEST_USER,
+        token: jwt.sign({ exp: TOKENSTAT_PAST_EXPIRY }, process.env.REFRESH_TOKEN_SECRET),
+      },
+    ]);
+  });
+
+  after(async () => {
+    await Token.deleteMany({ user: TOKENSTAT_TEST_USER });
+  });
+
+  it('returns token owner and expiry status without token values', async () => {
+    const stats = await util.getTokenStats();
+    const testStats = stats.filter((stat) => stat.user === TOKENSTAT_TEST_USER);
+
+    expect(testStats).to.have.length(2);
+    expect(testStats.map((stat) => stat.expired).sort()).to.deep.equal([false, true]);
+    expect(testStats.find((stat) => !stat.expired).expireDate.getTime()).to.equal(TOKENSTAT_FUTURE_EXPIRY * 1000);
+    expect(testStats.find((stat) => stat.expired).expireDate.getTime()).to.equal(TOKENSTAT_PAST_EXPIRY * 1000);
+    testStats.forEach((stat) => {
+      expect(stat).to.have.all.keys('user', 'expireDate', 'expired');
+      expect(stat.expireDate).to.be.a('date');
+    });
+  });
+});
 
 /**
  * =============================================================

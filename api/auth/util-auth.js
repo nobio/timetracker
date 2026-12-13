@@ -207,6 +207,24 @@ exports.logout = async (token) => {
   }
 };
 
+exports.getTokenStats = async () => {
+  const tokens = await Token.find({}, { user: 1, token: 1, _id: 0 });
+  const now = Date.now();
+
+  return tokens.map((storedToken) => {
+    const payload = jwt.decode(storedToken.token);
+    const expireDate = payload && typeof payload === 'object' && Number.isFinite(payload.exp)
+      ? new Date(payload.exp * 1000)
+      : null;
+
+    return {
+      user: storedToken.user,
+      expireDate,
+      expired: expireDate !== null && expireDate.getTime() <= now,
+    };
+  });
+};
+
 /**
  * removes expired refresh tokens from database
  */

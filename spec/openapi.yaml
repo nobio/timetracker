@@ -151,6 +151,37 @@ paths:
                     type: string
                     description: error message
                     example: Unauthorized (invalid refresh token)
+  /tokenstat:
+    get:
+      tags:
+        - Authentication & Authorization
+      summary: Get stored refresh-token expiry statistics
+      description: Returns each stored token's user and expiry status without returning token values.
+      responses:
+        '200':
+          description: Token expiry statistics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - user
+                    - expireDate
+                    - expired
+                  properties:
+                    user:
+                      type: string
+                    expireDate:
+                      type: string
+                      format: date-time
+                      nullable: true
+                    expired:
+                      type: boolean
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
   /entries:
     get:
       tags:
