@@ -7,7 +7,7 @@
             "name": "MIT",
             "url": "https://opensource.org/licenses/MIT"
         },
-        "version": "21.0.1",
+        "version": "21.0.2",
         "lastUpdate": "2026-12-13"
     },
     "servers": [
@@ -221,7 +221,7 @@
                 }
             }
         },
-        "/tokenstat": {
+        "/auth/tokenstat": {
             "get": {
                 "tags": [
                     "Authentication & Authorization"
