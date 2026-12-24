@@ -18,8 +18,8 @@ POST http://localhost:30000/api/auth/login
 Content-Type: application/json
 
 {
-    "username": "nobio",
-    "password": "schernoo"
+    "name": "Tester",
+    "password": "test12345"
 }
 
 ###
@@ -48,8 +48,12 @@ Authorization: Bearer xxx.yyy.zzz
 
 ###
 
-POST http://localhost:30000/api/auth/logout/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGVzdGVyIiwiaWF0IjoxNTc5NDU3NjE5LCJleHAiOjE1ODIwNDk2MTl9.4wToQbZEcbEzsTXBS5PYV9XSAq5BQK3kBhb6_g8kyaw
+POST http://localhost:30000/api/auth/logout
+Content-Type: application/json
 
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im5vYmlvIiwibmFtZSI6Ikdlcm5vdCBILiBSZWljaGVsIiwibWFpbEFkZHJlc3MiOiJnZXJub3RAZGllLXJlaWNoZWxzLmRlIiwiaWF0IjoxNzk3NzEzNDk2LCJleHAiOjE3OTc3MTM1NTZ9.d0TJxEKpVp4h0BLOrgpSzxahYk3MvVRT0JCO5TScRe0"
+}
 ###
 
 GET http://localhost:30000/api/auth/tokenstat
