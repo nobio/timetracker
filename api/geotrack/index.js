@@ -58,6 +58,8 @@ exports.getGeoTracking = (req, res) => {
 
 /**
  * curl -X GET "http://localhost:30000/api/geotrack/metadata?dateStart=2020-03-09&dateEnd=2020-03-10"
+ * distanceByHour contains UTC hour starts and metres travelled between the first
+ * and last samples. Segments crossing an hour are split in proportion to time.
  * @param {*} req request object
  * @param {*} res response object
  */
