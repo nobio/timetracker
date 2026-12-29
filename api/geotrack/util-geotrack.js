@@ -4,6 +4,7 @@ const logger = require('../config/logger'); // Logger configuration
 const ws = require('../ws');
 const utilEntry = require('../entries/util-entries');
 const globalUtil = require('../global_util');
+const distanceByHour = require('./distance-by-hour');
 
 const GeoTracking = mongoose.model('GeoTracking');
 const GeoFence = mongoose.model('GeoFence');
@@ -183,6 +184,7 @@ exports.getGeoTrackingDataByTime = (dtStart, dtEnd) => {
 exports.getGeoTrackingMetadata = async (tracks) => ({
   size: tracks.length,
   totalDistance: this.distance(tracks),
+  distanceByHour: distanceByHour(tracks),
   accuracy: this.meanAccuracy(tracks),
 });
 
