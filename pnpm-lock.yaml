@@ -63,8 +63,8 @@ importers:
         specifier: ^8.7.5
         version: 8.7.5(express@5.3.0(supports-color@5.5.0))(supports-color@5.5.0)
       figlet:
-        specifier: ^1.13.0
-        version: 1.13.0
+        specifier: ^1.13.2
+        version: 1.13.2
       http-errors:
         specifier: ^2.0.1
         version: 2.0.1
@@ -1798,8 +1798,8 @@ packages:
     resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==}
     engines: {node: ^12.20 || >= 14.13}
 
-  figlet@1.13.0:
-    resolution: {integrity: sha512-gtv594/YXiGqBNyxnz7OcJkFwJ8VHv8nKPQpg6lKNvkAj3tBVI5rP+sapaTQ96EsBl063MNZMGwCjB80ymcnXA==}
+  figlet@1.13.2:
+    resolution: {integrity: sha512-8ZIa2T1vkK5eyt7CfJbJmoixdhiQ0XoYplCoR0sU/vINkNdCzxTVKH7nYECzMeP9hHF7D4Qb/BFcPMbwcdx1/g==}
     engines: {node: '>= 17.0.0'}
     hasBin: true
 
@@ -5034,7 +5034,7 @@ snapshots:
       node-domexception: 1.0.0
       web-streams-polyfill: 3.3.3
 
-  figlet@1.13.0:
+  figlet@1.13.2:
     dependencies:
       commander: 14.0.3
 
